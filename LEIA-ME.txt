@@ -2,4 +2,4 @@ EMERALD QUEST — VERSÃO PARA ANDROID
 
 Primeiro extraia/descompacte o ZIP. Depois abra ABRIR_EMERALD_QUEST.html ou index.html no Chrome, a partir da pasta extraída. Não abra na pré-visualização interna do ZIP, que pode bloquear CSS e JavaScript.
 
-O HTML inclui CSS, JavaScript, personagem e cenário no próprio arquivo e não precisa de internet. A tela da carteira de apoio foi removida desta versão.
+O HTML inclui CSS, JavaScript, personagem e cenário no próprio arquivo e não precisa de internet. O botão “Apoiar” abre a carteira opcional somente quando tocado; ao iniciar, a carteira fica fechada.
