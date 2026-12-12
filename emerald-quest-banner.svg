@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Emerald Quest — A aventura começa na floresta</title>
+  <desc id="desc">Banner em tons de verde com uma esmeralda luminosa e o nome Emerald Quest.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#092b17"/>
+      <stop offset=".5" stop-color="#155b26"/>
+      <stop offset="1" stop-color="#071f17"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="78%" cy="47%" r="45%">
+      <stop offset="0" stop-color="#72f146" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#65eb49" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2ff9e"/>
+      <stop offset=".44" stop-color="#59e74b"/>
+      <stop offset="1" stop-color="#0d8060"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/>
+      <feOffset dy="14" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#halo)"/>
+  <g fill="#70d948" opacity=".1">
+    <path d="M0 462c114-91 226-102 351-35-128 16-226 75-304 177H0z"/>
+    <path d="M1200 440c-117-91-229-98-352-27 129 13 230 69 311 170h41z"/>
+    <path d="M0 568c124-71 251-67 373 13H0zm1200-13c-124-71-251-67-373 13h373z"/>
+  </g>
+  <g fill="none" stroke="#a0ee62" stroke-linecap="round" opacity=".16">
+    <path d="M28 600c57-98 117-147 220-193M1172 600c-57-98-117-147-220-193" stroke-width="8"/>
+    <path d="M94 542l-49-9m92-38-15-47m103-9 20-44m861 147 49-9m-92-38 15-47m-103-9-20-44" stroke-width="6"/>
+  </g>
+  <g font-family="system-ui, 'DejaVu Sans', Arial, sans-serif">
+    <text x="92" y="237" fill="#b8ff83" font-size="23" font-weight="800" letter-spacing="6">AVENTURA 2D</text>
+    <text x="88" y="333" fill="#ffffff" font-size="75" font-weight="900" letter-spacing="1">EMERALD</text>
+    <text x="88" y="418" fill="#a7f665" font-size="75" font-weight="900" letter-spacing="1">QUEST</text>
+    <text x="94" y="483" fill="#e7f8df" font-size="28" font-weight="500">A aventura começa na floresta.</text>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M824 189l65-45h75l66 45 24 95-127 181-127-181z" fill="url(#crystal)" stroke="#d9ff9b" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M824 189l103 25 103-25-66-45h-75z" fill="#d8ff8f" opacity=".9"/>
+    <path d="M824 189l103 25-27 87-100-17z" fill="#abf86b" opacity=".8"/>
+    <path d="M1030 189l-103 25 27 87 100-17z" fill="#26c66b" opacity=".82"/>
+    <path d="M800 284l100 17 27 164z" fill="#15995f" opacity=".8"/>
+    <path d="M1054 284l-100 17-27 164z" fill="#096c58" opacity=".88"/>
+    <path d="M900 301h54l-27 164z" fill="#9cff68" opacity=".86"/>
+  </g>
+  <path d="M926 77l10 27 27 10-27 10-10 27-10-27-27-10 27-10z" fill="#efffbb"/>
+  <circle cx="1082" cy="127" r="7" fill="#f3ffbd" opacity=".9"/>
+  <circle cx="792" cy="135" r="6" fill="#f3ffbd" opacity=".75"/>
+</svg>
