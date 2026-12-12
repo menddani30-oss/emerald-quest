@@ -349,11 +349,18 @@ function drawGirl(){
  if(spriteImg.complete&&spriteImg.naturalWidth){ctx.imageSmoothingEnabled=true;ctx.drawImage(spriteImg,frame*cell,row*cell,cell,cell,-destW/2,-destH/2+bob-lift,destW,destH);}
  ctx.restore();
 }
+function playerFootPoint(){
+ // O sprite é desenhado centralizado em player.x/y; os pés ficam ~46% da altura abaixo do centro.
+ const baseH=Math.min(h*.265,300);
+ const bob=player.onGround&&player.move>.08?Math.abs(Math.sin(player.walkTime*Math.PI))*3:0;
+ return {x:player.x,y:player.y+baseH*.46+bob-player.z};
+}
 function collectCoins(){
  if(!player.onGround||gameOver)return;
+ const feet=playerFootPoint();
  for(const c of coins){
   if(c.taken)continue;
-  if(Math.hypot(player.x-c.x,player.y-c.y)<48){
+  if(Math.hypot(feet.x-c.x,feet.y-c.y)<48){
    c.taken=true;coinCount++;
    tone(780,.09,'sine',.11,260);tone(1120,.12,'sine',.07,180);
    updateHUD();
@@ -362,7 +369,7 @@ function collectCoins(){
  }
  for(const b of chests){
   if(b.taken)continue;
-  if(Math.hypot(player.x-b.x,player.y-b.y)<58){
+  if(Math.hypot(feet.x-b.x,feet.y-b.y)<58){
    b.taken=true;chestCount++;bonusCoins+=5;
    tone(520,.1,'triangle',.1,260);tone(780,.16,'sine',.1,360);
    updateHUD();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emerald-quest-shell-v3';
+const CACHE_NAME = 'emerald-quest-shell-v4';
 const APP_SCOPE = self.registration.scope;
 const CORE_ASSETS = [
   new URL('./', APP_SCOPE).href,
