@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#278d22">
+<title>Emerald Quest — Jogo 2D V0.9</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- EMERALD QUEST V0.9: estrutura organizada; jogo V0.8 preservado + carteira de apoio voluntário PIX/USDT -->
+<canvas id="game"></canvas>
+
+<button class="support-open" id="supportOpen" type="button" aria-haspopup="dialog" aria-controls="supportOverlay">👛 Apoiar</button>
+<div class="support-overlay" id="supportOverlay" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+ <section class="support-panel">
+  <button class="support-close" id="supportClose" type="button" aria-label="Fechar">×</button>
+  <h2 id="supportTitle">👛 Carteira de apoio</h2>
+  <p class="support-intro">Se você gosta do Emerald Quest e deseja incentivar sua evolução, pode contribuir espontaneamente. O apoio é opcional: o jogo continua gratuito e nenhuma função é bloqueada.</p>
+  <div class="support-option">
+   <h3>🇧🇷 PIX</h3>
+   <img class="support-qr" alt="QR Code com a chave PIX para copiar ou consultar" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACjElEQVR4nO2bTWrkMBBGX40NvVRDDtBHkW82zJFyA/souYG1NMh8s5DUcTIMk4DjtIfSqtt+iw+K+pdNfOZMPz6Fg/POO++88847/zfe6umBZGZ2XQ1Yrf41MxsO1OP8znyUJM0AdILUw3TtBHSSJL3lv1qP8zvzqXqoDYDGIBFf+vKuOvahepzfh+/fP5huGYsvBtBh8flYPc7vy/9h3/hsCATTsJpIx+pxfl++2TcISMB0BWDtFVvO3Y5AHk2/8x/iJzMzuwJx7mRDusiG1GMDaymfj9Xj/E588d+Nh05XrD1brDr2cXqc/wrehlT7X2nupDEsZmYXtf7X6+eT8yFD1GIl/052kaTFNNKJqMXnG+fkqcOLIBFn0BhyexUkjUEqPi1JGh9Nv/Mf4aV5NaZbHVNVq77Uqsrstnh9dU5+0/9qGvps0EObbxRXFuni88lz8tS4W8bMmU0sll4jda4jao/PJ+Nr/o3vjKxqUOIMJRN7/j0jf+9/156otaXZdEWkp+z973/Bt173UhzWhiCZ3RbTr+tqTD6/Oivf+qPS5rZfZes7U9JxjdQen0/It/w7A9BJ4+bdfbUfMp5/z813xYxl0lEKqnmtO4fv0OP8Lvy9fs5QQzOU0DyGdisnznh/dGb+tTUiKlPqq58vfW2SCH7/6qR86Y9addxlVSdee023xSA9ZSa7rxAfTb/zH+Lv9ydtYDUb0qXdrwvVp4/V4/xO/LZ+jnPXSqs36Zh7Je359/x86oHU9r9Spqz7h2/S4/y+fMhYCdJ0YrJLqbRqY/z4+p3fnvf3JwWg6Zb77Uw65MY9mn7n/3G2H5+0IYdG2pJ/DG92hp5/T8abf9/tvPPOO++884fzvwE5xqsnkgzO4QAAAABJRU5ErkJggg==">
+   <div class="support-value" id="pixKey">81dbe1c6-09b0-4d1f-b606-64bf5a2c9322</div>
+   <button class="support-copy" type="button" data-copy="pixKey">Copiar chave PIX</button>
+   <p class="support-note">Este QR contém a chave PIX em texto; não é um QR Code de cobrança Pix (BR Code). Para transferir, copie a chave e cole no aplicativo do seu banco.</p>
+  </div>
+  <div class="support-option">
+   <h3>₮ USDT</h3>
+   <img class="support-qr" alt="QR Code do endereço de carteira USDT" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAChUlEQVR4nO2aS2rlMBBFT7UMGcrQC8hS7J01vTNrKVlAwBoGbG4PJDl+D0I64Lifm9LgfewzuFDUXya+ctKPL+HgvPPOO++8885/xFs9HeVjBGxkNcjt3XiiHucP5gdJ0gwQ3wwATflJNhIkSbrlv1uP8wfzuXqo9PIk/e7BxmZpM+vO1uP8MXx3998A0/DSLSQLgnyuHue/l9dETb01XP9jPc4fw0dJE5RMTOqDIL61mK3lbD3OH8onMzPrwcbcwTCDjflJwFrK53P1OH8QX/LvbkiZnhcgvpnqr9sB5qPpd/5veBuzGcnMpHk1KK4LkDtI/er97zV5WnMbBHFBU9R2FqQ5iGEOKi3y9Gj6nf/k3NmyVM3Fls3SDHMdcrh9r8Zv/ktz3TnU0DzMoKn49IL775X5QVLLtdu7qH0SPlWP8wfxzXC5B+JrHT2Te5T61047056ix/lv4UsvlLsSi82eJRvfqej7hYvy+/p5UK2fS+qt5VZo1Zfn3wvyW/28NUkEaaI1ROVFlPdHl+aTdZSpVZlvsFp5lnrQxGplOv2o+p3/6Ow63AkorkvcRhvSzpPdf6/G7+YbtUlqmbjslDRvmdjte0G+1U0t65aBRvXpxvh88ur8UPx3wX7NQW2g0eIz0fe/F+V380lq/Ux1WOLSXNfj81X5Fou1Hz2XSP1eX9E2DW7fq/H7XDu0/ZHqhZyw3+17/v0feBupl3Q0sVrtj7ad0sPrd/723N+PBcJiRMGgtVPqZ5T6cJYe54/lm32jgAxKPSZyD8MEVpqk+Go6R4/zx/LVvqksBgM2zD8XiMIgyMg9Gub1LD3OH8vf358ULLw/U/32/Ou8884777zzB/J/ANIn7s+9FDseAAAAAElFTkSuQmCC">
+   <div class="support-value" id="usdtAddress">0x984002b09737661e0a9D681B8A155f0238dEea31</div>
+   <button class="support-copy" type="button" data-copy="usdtAddress">Copiar endereço USDT</button>
+   <p class="support-note"><strong>Redes previstas:</strong> Ethereum (ERC-20) e Polygon. Confirme a rede selecionada na carteira de origem antes de enviar. Não envie por outra rede.</p>
+  </div>
+  <div class="support-message"><strong>💚 Meu singelo apoio ao Emerald Quest!</strong><br>Uma contribuição espontânea para valorizar o trabalho e incentivar o desenvolvimento contínuo do jogo.</div>
+  <p class="support-note">Contribuição voluntária, sem assinatura, cobrança recorrente ou vantagem obrigatória dentro do jogo.</p>
+ </section>
+</div>
+
+<div class="map-hud" id="coinHud">🪙 0 / 20</div><div class="timer-hud" id="timerHud">⏱️ 02:00</div><div class="chest-hud" id="chestHud">🧰 Baús: 0 / 2 · Bônus: 0</div><button class="restart-mini" id="restartMini" aria-label="Reiniciar partida">↻</button>
+<div id="hud">
+<button class="sound" id="sound" aria-label="Ativar áudio" title="Som">🔇</button><button class="pause" id="pause" aria-label="Pausar">Ⅱ</button>
+<div class="pad" id="pad"><div class="arrows"><span class="arrow up">▲</span><span class="arrow down">▼</span><span class="arrow left">◀</span><span class="arrow right">▶</span></div><div class="nub" id="nub"></div></div>
+<div class="actions"><button class="act run" id="run" aria-label="Correr">🏃</button><button class="act jump" id="jump" aria-label="Pular">👟</button></div>
+</div>
+<div class="paused" id="paused">PAUSADO</div><div class="game-overlay" id="gameOverlay"><div class="game-panel"><div class="game-title" id="gameTitle">FIM DE JOGO</div><div class="game-message" id="gameMessage">O tempo acabou! Tente novamente.</div><button class="restart-main" id="restartMain">↻ Jogar novamente</button></div></div>
+<script src="js/game.js" defer></script>
+</body></html>
