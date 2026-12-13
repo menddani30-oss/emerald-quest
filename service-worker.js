@@ -1,8 +1,9 @@
-const CACHE_NAME = 'emerald-quest-shell-v4';
+const CACHE_NAME = 'emerald-quest-shell-v7';
 const APP_SCOPE = self.registration.scope;
 const CORE_ASSETS = [
   new URL('./', APP_SCOPE).href,
   new URL('index.html', APP_SCOPE).href,
+  new URL('register-sw.js', APP_SCOPE).href,
   new URL('manifest.webmanifest', APP_SCOPE).href,
   new URL('emerald-icon.svg', APP_SCOPE).href,
   new URL('emerald-quest-banner.svg', APP_SCOPE).href,
@@ -11,7 +12,10 @@ const CORE_ASSETS = [
   new URL('icon-512.png', APP_SCOPE).href,
   new URL('icon-192-maskable.png', APP_SCOPE).href,
   new URL('icon-512-maskable.png', APP_SCOPE).href,
-  new URL('apple-touch-icon.png', APP_SCOPE).href
+  new URL('apple-touch-icon.png', APP_SCOPE).href,
+  new URL('forest-texture.jpg', APP_SCOPE).href,
+  new URL('player-sprite.png', APP_SCOPE).href,
+  new URL('player-idle.png', APP_SCOPE).href
 ];
 
 self.addEventListener('install', (event) => {

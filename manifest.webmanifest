@@ -9,7 +9,10 @@
   "display": "standalone",
   "background_color": "#173d19",
   "theme_color": "#278d22",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {
